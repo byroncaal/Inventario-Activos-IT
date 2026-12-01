@@ -1,4 +1,4 @@
-package com.example.activo_it;
+package com.example.activo_it.ui.activo;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -16,6 +16,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.activo_it.R;
+import com.example.activo_it.data.model.Activo;
 import com.google.android.material.button.MaterialButton;
 
 // Pantalla de detalle: recibe un Activo + su posición en la lista,

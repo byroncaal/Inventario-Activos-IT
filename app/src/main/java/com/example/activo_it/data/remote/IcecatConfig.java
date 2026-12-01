@@ -1,4 +1,4 @@
-package com.example.activo_it;
+package com.example.activo_it.data.remote;
 
 // Configuración compartida para las llamadas a Icecat.
 // Cambia SHOPNAME por tu username real cuando tengas tu propia cuenta

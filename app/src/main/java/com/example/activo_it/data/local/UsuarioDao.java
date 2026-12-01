@@ -1,9 +1,11 @@
-package com.example.activo_it;
+package com.example.activo_it.data.local;
 
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
+
+import com.example.activo_it.ui.utils.PasswordUtils;
 
 // DAO: concentra TODO el acceso a datos de la tabla "usuarios" (login y registro).
 public class UsuarioDao {

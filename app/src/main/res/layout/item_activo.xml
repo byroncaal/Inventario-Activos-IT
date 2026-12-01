@@ -1,65 +1,75 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Tarjeta individual que representa un activo dentro del RecyclerView -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="4dp"
     android:layout_marginVertical="6dp"
-    app:cardCornerRadius="14dp"
-    app:cardElevation="2dp">
+    android:clickable="true"
+    android:focusable="true"
+    app:cardBackgroundColor="@color/glass_fill"
+    app:cardCornerRadius="20dp"
+    app:cardElevation="0dp"
+    app:strokeColor="#667C4DFF"
+    app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:padding="12dp">
+        android:orientation="horizontal"
+        android:padding="14dp">
 
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/ivFotoItem"
-            android:layout_width="52dp"
-            android:layout_height="52dp"
-            android:scaleType="centerCrop"
-            android:background="#E7E0EC"
-            android:src="@android:drawable/ic_menu_camera"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:background="@color/glass_fill"
             android:contentDescription="Foto del activo"
+            android:scaleType="centerCrop"
+            android:src="@android:drawable/ic_menu_camera"
             app:shapeAppearanceOverlay="@style/FotoCircular" />
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
             android:layout_weight="1"
-            android:layout_marginStart="12dp"
             android:orientation="vertical">
 
             <TextView
                 android:id="@+id/tvEtiquetaItem"
+                style="@style/TextAppearance.Material3.TitleMedium"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textSize="16sp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/text_primary"
                 android:textStyle="bold"
-                tools:text="Laptop Dell" />
+                tools:text="Lap-2025-12" />
 
             <TextView
                 android:id="@+id/tvModeloSerieItem"
+                style="@style/TextAppearance.Material3.BodySmall"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textSize="13sp"
-                android:textColor="#666666"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:textColor="@color/text_secondary"
                 tools:text="Dell Latitude 5420 · SN12345" />
         </LinearLayout>
 
-        <!-- Color asignado dinámicamente en ActivoAdapter según el estado -->
         <TextView
             android:id="@+id/tvEstadoItem"
+            style="@style/TextAppearance.Material3.LabelMedium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="12sp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_estado"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="5dp"
             android:textStyle="bold"
-            android:paddingHorizontal="10dp"
-            android:paddingVertical="4dp"
             tools:text="Activo" />
 
     </LinearLayout>

@@ -1,4 +1,4 @@
-package com.example.activo_it;
+package com.example.activo_it.ui.activo;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -24,6 +24,12 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.activo_it.BuildConfig;
+import com.example.activo_it.R;
+import com.example.activo_it.data.remote.IcecatApiService;
+import com.example.activo_it.data.remote.IcecatConfig;
+import com.example.activo_it.data.remote.IcecatRetrofitClient;
+import com.example.activo_it.data.model.Activo;
 import com.google.mlkit.vision.codescanner.GmsBarcodeScanner;
 import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions;
 import com.google.mlkit.vision.codescanner.GmsBarcodeScanning;

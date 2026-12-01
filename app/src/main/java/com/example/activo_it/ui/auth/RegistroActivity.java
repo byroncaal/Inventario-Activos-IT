@@ -1,4 +1,4 @@
-package com.example.activo_it;
+package com.example.activo_it.ui.auth;
 
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -11,6 +11,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.activo_it.R;
+import com.example.activo_it.data.local.UsuarioDao;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;

@@ -1,9 +1,11 @@
-package com.example.activo_it;
+package com.example.activo_it.data.local;
 
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
+
+import com.example.activo_it.data.model.Activo;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -84,6 +86,7 @@ public class ActivoDao {
         db.delete(ActivoDbHelper.TABLE_ACTIVOS, ActivoDbHelper.COL_ID + "=?", new String[]{String.valueOf(id)});
         db.close();
     }
+
 
     private ContentValues construirValues(Activo activo) {
         ContentValues values = new ContentValues();

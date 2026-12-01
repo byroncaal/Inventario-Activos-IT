@@ -1,4 +1,4 @@
-package com.example.activo_it;
+package com.example.activo_it.data.remote;
 
 import com.google.gson.JsonObject;
 

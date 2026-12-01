@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Activo_IT</string>
+    <string name="web_client_id">PEGA_AQUI_TU_WEB_CLIENT_ID.apps.googleusercontent.com</string>
 </resources>

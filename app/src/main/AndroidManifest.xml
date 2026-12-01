@@ -4,6 +4,7 @@
 
     <!-- Necesario para poder usar la cámara del dispositivo (botón "Cámara" en el formulario) -->
     <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="true"
@@ -17,7 +18,7 @@
 
         <!-- Pantalla de login: ahora es la entrada real de la app -->
         <activity
-            android:name=".LoginActivity"
+            android:name=".ui.auth.LoginActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -28,28 +29,23 @@
 
         <!-- Pantalla de registro de nuevos usuarios -->
         <activity
-            android:name=".RegistroActivity"
+            android:name=".ui.auth.RegistroActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <!-- Pantalla principal: lista de activos. Ya no es el launcher,
              solo se abre después de un login exitoso -->
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.main.MainActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <!-- Formulario para agregar/editar un activo -->
         <activity
-            android:name=".agregar_activo"
+            android:name=".ui.activo.agregar_activo"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
-        <!--
-            FileProvider: genera Uris "content://" seguras para compartir archivos (la foto)
-            entre nuestra app y la app de cámara del sistema, sin exponer la ruta real del archivo.
-            Requerido desde Android 7 (API 24) en adelante.
-        -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -63,7 +59,7 @@
 
         <!-- Pantalla de detalle: ver/editar/eliminar un activo -->
         <activity
-            android:name=".detalle_activo"
+            android:name=".ui.activo.detalle_activo"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 

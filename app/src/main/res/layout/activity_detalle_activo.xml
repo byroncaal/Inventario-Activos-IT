@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pantalla de solo lectura de un activo, con botones Editar/Eliminar -->
+<!-- Detalle de un activo (solo lectura) con Editar / Eliminar -->
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -16,26 +18,28 @@
             android:id="@+id/toolbarDetalle"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="?attr/colorPrimary"
+            android:background="@android:color/transparent"
             app:title="Detalle del activo"
-            app:titleTextColor="@android:color/holo_blue_bright" />
+            app:titleTextColor="@color/text_primary" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="24dp">
+            android:paddingHorizontal="16dp"
+            android:paddingBottom="24dp">
 
             <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/ivFotoDetalle"
                 android:layout_width="180dp"
                 android:layout_height="180dp"
                 android:layout_gravity="center_horizontal"
-                android:scaleType="centerCrop"
-                android:background="#E7E0EC"
-                android:src="@android:drawable/ic_menu_camera"
+                android:background="@color/glass_fill"
                 android:contentDescription="Foto del activo"
-                app:strokeColor="?attr/colorPrimary"
+                android:scaleType="centerCrop"
+                android:src="@android:drawable/ic_menu_camera"
+                app:shapeAppearanceOverlay="@style/FotoCircular"
+                app:strokeColor="@color/accent_purple"
                 app:strokeWidth="3dp" />
 
             <TextView
@@ -44,6 +48,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="20dp"
+                android:textColor="@color/text_primary"
                 android:textSize="26sp"
                 android:textStyle="bold"
                 tools:text="Etiqueta del activo" />
@@ -54,71 +59,233 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="4dp"
+                android:textColor="@color/accent_cyan"
                 android:textSize="16sp"
                 android:textStyle="bold"
                 tools:text="Estado: Activo" />
 
-            <!-- Cada sección abajo corresponde a una del formulario agregar_activo -->
-            <TextView
-                style="@style/TextAppearance.Material3.TitleMedium"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:text="Información general"
-                android:textStyle="bold" />
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_card_glass"
+                android:orientation="vertical"
+                android:padding="16dp">
 
-            <TextView android:id="@+id/tvTipoDetalle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" tools:text="Tipo: Laptop" />
-            <TextView android:id="@+id/tvMarcaDetalle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" tools:text="Marca: Dell" />
-            <TextView android:id="@+id/tvModeloDetalle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" tools:text="Modelo: Latitude 5420" />
-            <TextView android:id="@+id/tvSerieDetalle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" tools:text="Serie: SN12345" />
+                <TextView
+                    style="@style/TextAppearance.Material3.TitleMedium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="4dp"
+                    android:text="Información general"
+                    android:textColor="@color/accent_cyan"
+                    android:textStyle="bold" />
 
-            <TextView
-                style="@style/TextAppearance.Material3.TitleMedium"
-                android:layout_width="wrap_content"
+                <TextView
+                    android:id="@+id/tvTipoDetalle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textColor="@color/text_secondary"
+                    tools:text="Tipo: Laptop" />
+
+                <TextView
+                    android:id="@+id/tvMarcaDetalle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/text_secondary"
+                    tools:text="Marca: Dell" />
+
+                <TextView
+                    android:id="@+id/tvModeloDetalle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/text_secondary"
+                    tools:text="Modelo: Latitude 5420" />
+
+                <TextView
+                    android:id="@+id/tvSerieDetalle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/text_secondary"
+                    tools:text="Serie: SN12345" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="Asignación y ubicación"
-                android:textStyle="bold" />
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_card_glass"
+                android:orientation="vertical"
+                android:padding="16dp">
 
-            <TextView android:id="@+id/tvAsignadoDetalle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" tools:text="Asignado a: Juan Pérez" />
-            <TextView android:id="@+id/tvDepartamentoDetalle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" tools:text="Departamento: IT" />
-            <TextView android:id="@+id/tvUbicacionDetalle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" tools:text="Ubicación: Piso 2" />
+                <TextView
+                    style="@style/TextAppearance.Material3.TitleMedium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="4dp"
+                    android:text="Asignación y ubicación"
+                    android:textColor="@color/accent_cyan"
+                    android:textStyle="bold" />
 
-            <TextView
-                style="@style/TextAppearance.Material3.TitleMedium"
-                android:layout_width="wrap_content"
+                <TextView
+                    android:id="@+id/tvAsignadoDetalle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textColor="@color/text_secondary"
+                    tools:text="Asignado a: Juan Pérez" />
+
+                <TextView
+                    android:id="@+id/tvDepartamentoDetalle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/text_secondary"
+                    tools:text="Departamento: IT" />
+
+                <TextView
+                    android:id="@+id/tvUbicacionDetalle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/text_secondary"
+                    tools:text="Ubicación: Piso 2" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="Especificaciones técnicas"
-                android:textStyle="bold" />
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_card_glass"
+                android:orientation="vertical"
+                android:padding="16dp">
 
-            <TextView android:id="@+id/tvProcesadorDetalle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" tools:text="Procesador: Intel i5" />
-            <TextView android:id="@+id/tvRamDetalle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" tools:text="RAM: 8GB" />
-            <TextView android:id="@+id/tvAlmacenamientoDetalle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" tools:text="Almacenamiento: 256GB SSD" />
-            <TextView android:id="@+id/tvSistemaOperativoDetalle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" tools:text="Sistema operativo: Windows 11" />
+                <TextView
+                    style="@style/TextAppearance.Material3.TitleMedium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="4dp"
+                    android:text="Especificaciones técnicas"
+                    android:textColor="@color/accent_cyan"
+                    android:textStyle="bold" />
 
-            <TextView
-                style="@style/TextAppearance.Material3.TitleMedium"
-                android:layout_width="wrap_content"
+                <TextView
+                    android:id="@+id/tvProcesadorDetalle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textColor="@color/text_secondary"
+                    tools:text="Procesador: Intel i5" />
+
+                <TextView
+                    android:id="@+id/tvRamDetalle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/text_secondary"
+                    tools:text="RAM: 8GB" />
+
+                <TextView
+                    android:id="@+id/tvAlmacenamientoDetalle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/text_secondary"
+                    tools:text="Almacenamiento: 256GB SSD" />
+
+                <TextView
+                    android:id="@+id/tvSistemaOperativoDetalle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/text_secondary"
+                    tools:text="Sistema operativo: Windows 11" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="Información comercial"
-                android:textStyle="bold" />
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_card_glass"
+                android:orientation="vertical"
+                android:padding="16dp">
 
-            <TextView android:id="@+id/tvFechaCompraDetalle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" tools:text="Fecha de compra: 01/01/2026" />
-            <TextView android:id="@+id/tvFechaGarantiaDetalle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" tools:text="Vencimiento de garantía: 01/01/2028" />
-            <TextView android:id="@+id/tvProveedorDetalle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" tools:text="Proveedor: Compugab" />
-            <TextView android:id="@+id/tvValorDetalle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" tools:text="Valor: 5000.00" />
+                <TextView
+                    style="@style/TextAppearance.Material3.TitleMedium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="4dp"
+                    android:text="Información comercial"
+                    android:textColor="@color/accent_cyan"
+                    android:textStyle="bold" />
 
-            <TextView
-                style="@style/TextAppearance.Material3.TitleMedium"
-                android:layout_width="wrap_content"
+                <TextView
+                    android:id="@+id/tvFechaCompraDetalle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textColor="@color/text_secondary"
+                    tools:text="Fecha de compra: 01/01/2026" />
+
+                <TextView
+                    android:id="@+id/tvFechaGarantiaDetalle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/text_secondary"
+                    tools:text="Vencimiento de garantía: 01/01/2028" />
+
+                <TextView
+                    android:id="@+id/tvProveedorDetalle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/text_secondary"
+                    tools:text="Proveedor: Compugab" />
+
+                <TextView
+                    android:id="@+id/tvValorDetalle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/text_secondary"
+                    tools:text="Valor: 5000.00" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="Observaciones"
-                android:textStyle="bold" />
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_card_glass"
+                android:orientation="vertical"
+                android:padding="16dp">
 
-            <TextView android:id="@+id/tvObservacionesDetalle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" tools:text="Sin observaciones" />
+                <TextView
+                    style="@style/TextAppearance.Material3.TitleMedium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="4dp"
+                    android:text="Observaciones"
+                    android:textColor="@color/accent_cyan"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvObservacionesDetalle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textColor="@color/text_secondary"
+                    tools:text="Sin observaciones" />
+
+            </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -129,21 +296,29 @@
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnEditar"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
+                    android:layout_height="56dp"
                     android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_button_gradient"
                     android:text="Editar"
-                    app:icon="@android:drawable/ic_menu_edit" />
+                    android:textColor="@color/text_primary"
+                    android:textStyle="bold"
+                    app:backgroundTint="@null"
+                    app:icon="@android:drawable/ic_menu_edit"
+                    app:iconTint="@color/text_primary" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnEliminar"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
+                    android:layout_height="56dp"
                     android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_button_outline"
                     android:text="Eliminar"
-                    app:icon="@android:drawable/ic_menu_delete" />
+                    android:textColor="#FF8A80"
+                    app:backgroundTint="@null"
+                    app:icon="@android:drawable/ic_menu_delete"
+                    app:iconTint="#FF8A80" />
             </LinearLayout>
 
         </LinearLayout>

@@ -1,4 +1,4 @@
-package com.example.activo_it;
+package com.example.activo_it.ui.activo;
 
 import android.graphics.Color;
 import android.net.Uri;
@@ -10,6 +10,9 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.activo_it.R;
+import com.example.activo_it.data.model.Activo;
 
 import java.util.ArrayList;
 import java.util.List;

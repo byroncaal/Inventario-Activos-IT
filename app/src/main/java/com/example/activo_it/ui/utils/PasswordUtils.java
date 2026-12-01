@@ -1,4 +1,4 @@
-package com.example.activo_it;
+package com.example.activo_it.ui.utils;
 
 import java.security.MessageDigest;
 

@@ -1,8 +1,10 @@
-package com.example.activo_it;
+package com.example.activo_it.data.local;
 
 import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
+
+import com.example.activo_it.ui.utils.PasswordUtils;
 
 // Solo se encarga del ESQUEMA de la base de datos (crear/actualizar tablas).
 // El acceso a los datos (CRUD) vive en las clases DAO: ActivoDao y UsuarioDao.

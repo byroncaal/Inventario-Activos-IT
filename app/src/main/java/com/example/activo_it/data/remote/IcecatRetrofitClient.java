@@ -1,4 +1,4 @@
-package com.example.activo_it;
+package com.example.activo_it.data.remote;
 
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;

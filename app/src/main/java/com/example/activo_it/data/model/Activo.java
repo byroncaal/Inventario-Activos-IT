@@ -1,4 +1,4 @@
-package com.example.activo_it;
+package com.example.activo_it.data.model;
 
 import java.io.Serializable;
 
