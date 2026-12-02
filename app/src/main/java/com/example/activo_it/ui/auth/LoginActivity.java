@@ -14,18 +14,20 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.gms.tasks.Task;
 import com.google.android.material.textfield.TextInputEditText;
-import com.google.firebase.analytics.FirebaseAnalytics;   // <-- import nuevo
+import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.OAuthProvider;
 
 import com.example.activo_it.R;
+import com.example.activo_it.data.local.UsuarioDao;
 import com.example.activo_it.ui.main.MainActivity;
 
 public class LoginActivity extends AppCompatActivity {
 
     private FirebaseAuth mAuth;
+    private UsuarioDao usuarioDao;
 
     private TextInputEditText etUsuario;
     private TextInputEditText etPassword;
@@ -43,6 +45,7 @@ public class LoginActivity extends AppCompatActivity {
         });
 
         mAuth = FirebaseAuth.getInstance();
+        usuarioDao = new UsuarioDao(this);
 
         etUsuario = findViewById(R.id.etUsuario);
         etPassword = findViewById(R.id.etPassword);
@@ -57,14 +60,14 @@ public class LoginActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        // Sesión ya abierta: entra directo, SIN registrar evento de login
+        // Sesión de Google ya abierta: entra directo, SIN registrar evento de login
         FirebaseUser user = mAuth.getCurrentUser();
         if (user != null) {
             abrirPrincipal();
         }
     }
 
-    // ===================== LOGIN LOCAL =====================
+    // ===================== LOGIN LOCAL (SQLite) =====================
     private void iniciarSesionLocal() {
         String usuario = etUsuario.getText() == null ? "" : etUsuario.getText().toString().trim();
         String password = etPassword.getText() == null ? "" : etPassword.getText().toString();
@@ -74,10 +77,15 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        // TODO: validación con UsuarioDao y PasswordUtils.
-        // Si es correcta:
-        //     registrarLogin("local");
-        //     abrirPrincipal();
+        // El DAO calcula el hash con PasswordUtils y lo compara con el guardado
+        if (usuarioDao.validarCredenciales(usuario, password)) {
+            registrarLogin("local");
+            abrirPrincipal();
+        } else {
+            etPassword.setText("");
+            etPassword.setError("Usuario o contraseña incorrectos");
+            Toast.makeText(this, "Usuario o contraseña incorrectos", Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void irARegistro() {

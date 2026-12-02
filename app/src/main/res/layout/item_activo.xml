@@ -22,13 +22,13 @@
 
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/ivFotoItem"
-            android:layout_width="64dp"
-            android:layout_height="64dp"
+            android:layout_width="84dp"
+            android:layout_height="68dp"
             android:background="@color/glass_fill"
             android:contentDescription="Foto del activo"
             android:scaleType="centerCrop"
             android:src="@android:drawable/ic_menu_camera"
-            app:shapeAppearanceOverlay="@style/FotoCircular" />
+            app:shapeAppearanceOverlay="@style/FotoRectangular" />
 
         <LinearLayout
             android:layout_width="0dp"

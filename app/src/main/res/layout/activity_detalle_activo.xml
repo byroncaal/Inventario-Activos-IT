@@ -31,14 +31,13 @@
 
             <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/ivFotoDetalle"
-                android:layout_width="180dp"
-                android:layout_height="180dp"
-                android:layout_gravity="center_horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
                 android:background="@color/glass_fill"
                 android:contentDescription="Foto del activo"
                 android:scaleType="centerCrop"
                 android:src="@android:drawable/ic_menu_camera"
-                app:shapeAppearanceOverlay="@style/FotoCircular"
+                app:shapeAppearanceOverlay="@style/FotoRectangular"
                 app:strokeColor="@color/accent_purple"
                 app:strokeWidth="3dp" />
 
